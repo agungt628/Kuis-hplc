@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Sistem Kuis HPLC</title>
+<style>
+ body { font-family: Arial, sans-serif; margin: 20px; }
+ .question { margin-bottom: 20px; }
+ button { padding: 8px 14px; }
+</style>
+</head>
+<body>
+
+<h2>Sistem Kuis HPLC</h2>
+<div id="quiz"></div>
+<button onclick="nextQuestion()">Next</button>
+
+<div id="result"></div>
+
+<script>
+const questions = [
+ {q:"Prinsip dasar pemisahan HPLC adalah berdasarkan perbedaan:", o:["Berat molekul","Afinitas terhadap fase diam dan fase gerak","Titik leleh","Volatilitas"], a:1},
+ {q:"Fungsi fase gerak dalam HPLC:", o:["Menahan senyawa","Mendeteksi senyawa","Membawa analit melewati fase diam","Menghasilkan tekanan"], a:2},
+ {q:"Detektor HPLC yang paling umum:", o:["Fluoresensi","Indeks bias","UV-Vis","MS"], a:2},
+ {q:"Waktu sejak injeksi hingga terdeteksi disebut:", o:["Faktor kapasitas","Waktu retensi","Resolusi","Efisiensi kolom"], a:1},
+ {q:"Fungsi utama kolom HPLC:", o:["Mengatur tekanan","Tempat pemisahan senyawa","Deteksi senyawa","Mengatur suhu"], a:1},
+ {q:"Pada reverse phase HPLC, fase nonpolar adalah:", o:["Fase gerak","Fase diam","Analit","Detektor"], a:1},
+ {q:"Resolusi (Rs) menunjukkan:", o:["Kecepatan alir","Sensitivitas detektor","Pemisahan dua puncak","Tekanan sistem"], a:2},
+ {q:"Jika flow rate dinaikkan, waktu retensi:", o:["Lebih lama","Tidak berubah","Tidak stabil","Lebih singkat"], a:3},
+ {q:"Tujuan elusi gradien:", o:["Menurunkan tekanan","Mempercepat pemisahan","Menstabilkan detektor","Mengurangi injeksi"], a:1},
+ {q:"Fungsi degasser:", o:["Menyaring partikel","Menghilangkan gas","Mengontrol suhu","Meningkatkan sensitivitas"], a:1}
+];
+
+let index = 0;
+let score = 0;
+
+function showQuestion(){
+ let q = questions[index];
+ let html = "<p><b>Soal "+(index+1)+"/10</b></p><p>"+q.q+"</p>";
+ q.o.forEach((opt,i)=>{
+  html += `<input type='radio' name='ans' value='${i}'> ${String.fromCharCode(65+i)}. ${opt}<br>`;
+ });
+ document.getElementById("quiz").innerHTML = html;
+}
+
+function nextQuestion(){
+ let ans = document.querySelector("input[name='ans']:checked");
+ if(!ans) return alert("Pilih jawaban dulu!");
+ if(parseInt(ans.value) === questions[index].a) score++;
+ index++;
+ if(index < questions.length){
+  showQuestion();
+ } else {
+  document.getElementById("quiz").innerHTML = "";
+  document.getElementById("result").innerHTML =
+   "<h3>Selesai</h3>Skor: "+score+"/10<br>Nilai: "+(score*10);
+ }
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
